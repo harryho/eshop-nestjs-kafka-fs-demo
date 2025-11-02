@@ -16,6 +16,13 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "es2022",
-    "customConditions": ["@kafka-microservices/source"]
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "strictPropertyInitialization": false,
+    "customConditions": ["@kafka-microservices/source"],
+    "paths": {
+      "@app/common": ["libs/common/src/index.ts"],
+      "@app/kafka": ["libs/kafka/src/index.ts"]
+    }
   }
 }
