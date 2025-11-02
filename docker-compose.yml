@@ -96,6 +96,27 @@ services:
     networks:
       - kafka-network
 
+  # PostgreSQL for Order Service
+  postgres:
+    image: postgres:16-alpine
+    hostname: postgres
+    container_name: postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: order_service
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - kafka-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   # Jaeger for distributed tracing
   jaeger:
     image: jaegertracing/all-in-one:1.52
@@ -115,6 +136,7 @@ volumes:
   zookeeper-logs:
   kafka-data:
   redis-data:
+  postgres-data:
 
 networks:
   kafka-network:

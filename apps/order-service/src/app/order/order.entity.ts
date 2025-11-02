@@ -29,16 +29,18 @@ export class Order implements OrderEntity {
   constructor(
     customerId: string,
     items: OrderItem[],
-    shippingAddress: Address,
+    shippingAddress?: Address,
     billingAddress?: Address,
-    notes?: string
+    notes?: string,
+    id?: string,
+    status?: OrderStatus
   ) {
-    this.id = uuidv4();
+    this.id = id || uuidv4();
     this.customerId = customerId;
-    this.status = OrderStatus.PENDING;
+    this.status = status || OrderStatus.PENDING;
     this.items = items;
     this.totalAmount = this.calculateTotal(items);
-    this.shippingAddress = shippingAddress;
+    this.shippingAddress = shippingAddress || { street: '', city: '', state: '', zipCode: '', country: '' };
     this.billingAddress = billingAddress;
     this.notes = notes;
     this.createdAt = new Date();
