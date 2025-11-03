@@ -131,12 +131,34 @@ services:
     networks:
       - kafka-network
 
+  # PostgreSQL with TimescaleDB for Analytics Service
+  analytics-db:
+    image: timescale/timescaledb:latest-pg16
+    hostname: analytics-db
+    container_name: analytics-db
+    ports:
+      - "5435:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: analytics_db
+    volumes:
+      - analytics-data:/var/lib/postgresql/data
+    networks:
+      - kafka-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   zookeeper-data:
   zookeeper-logs:
   kafka-data:
   redis-data:
   postgres-data:
+  analytics-data:
 
 networks:
   kafka-network:

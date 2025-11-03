@@ -1,0 +1,35 @@
+{
+  "name": "@kafka-microservices/analytics-service",
+  "version": "0.0.1",
+  "description": "Analytics Service for event aggregation and reporting",
+  "author": "Kafka Microservices Team",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node dist/main.js",
+    "dev": "ts-node-esm src/main.ts",
+    "build": "tsc",
+    "lint": "eslint src --ext ts"
+  },
+  "dependencies": {
+    "@app/common": "*",
+    "@nestjs/common": "^11.1.8",
+    "@nestjs/core": "^11.1.8",
+    "@nestjs/microservices": "^11.1.8",
+    "@nestjs/platform-express": "^11.1.8",
+    "@nestjs/swagger": "^11.2.1",
+    "@prisma/client": "^6.18.0",
+    "kafkajs": "^2.2.4",
+    "pino": "^8.19.0",
+    "pino-pretty": "^11.2.2",
+    "prisma": "^6.18.0",
+    "reflect-metadata": "^0.1.14",
+    "rxjs": "^7.8.1",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.9",
+    "@types/express": "^4.17.21",
+    "typescript": "~5.9.2"
+  }
+}
