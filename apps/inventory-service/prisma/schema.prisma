@@ -1,0 +1,82 @@
+// This is your Prisma schema file for Inventory Service
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Product model
+model Product {
+  id          String        @id @default(uuid())
+  sku         String        @unique
+  name        String
+  description String?
+  stockLevels StockLevel[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([sku])
+  @@map("products")
+}
+
+// Stock Level model
+model StockLevel {
+  id          String   @id @default(uuid())
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  warehouseId String
+  quantity    Int      @default(0)
+  reserved    Int      @default(0)
+  available   Int      @default(0) // computed: quantity - reserved
+  version     Int      @default(0) // For optimistic locking
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([productId, warehouseId])
+  @@index([productId])
+  @@index([warehouseId])
+  @@map("stock_levels")
+}
+
+// Reservation model (tracks reservations per order)
+model Reservation {
+  id          String   @id @default(uuid())
+  orderId     String
+  productId   String
+  warehouseId String
+  quantity    Int
+  status      String   @default("ACTIVE") // ACTIVE, RELEASED, FULFILLED
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([orderId])
+  @@index([productId])
+  @@index([status])
+  @@map("reservations")
+}
+
+// Outbox model (for transactional outbox pattern)
+model OutboxEvent {
+  id            String    @id @default(uuid())
+  aggregateId   String
+  aggregateType String
+  eventType     String
+  eventData     Json
+  correlationId String?
+  causationId   String?
+  timestamp     DateTime  @default(now())
+  processed     Boolean   @default(false)
+  processedAt   DateTime?
+  retryCount    Int       @default(0)
+  lastError     String?
+
+  @@index([processed, timestamp])
+  @@index([aggregateId])
+  @@index([eventType])
+  @@map("outbox_events")
+}
