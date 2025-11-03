@@ -5,6 +5,14 @@ dist
 tmp
 out-tsc
 
+# TypeScript compiled files in source directories
+libs/**/*.js
+libs/**/*.js.map
+apps/**/*.js
+apps/**/*.js.map
+!apps/**/jest.config.js
+!apps/**/webpack.config.js
+
 # dependencies
 node_modules
 
