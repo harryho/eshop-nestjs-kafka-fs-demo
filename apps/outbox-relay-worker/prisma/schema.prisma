@@ -1,0 +1,33 @@
+// This is your Prisma schema file for the Outbox Relay Worker
+// It connects to the Order Service database to read outbox events
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("ORDER_DATABASE_URL")
+}
+
+// Outbox model (for transactional outbox pattern)
+model OutboxEvent {
+  id            String    @id @default(uuid())
+  aggregateId   String
+  aggregateType String
+  eventType     String
+  eventData     Json
+  correlationId String?
+  causationId   String?
+  timestamp     DateTime  @default(now())
+  processed     Boolean   @default(false)
+  processedAt   DateTime?
+  retryCount    Int       @default(0)
+  lastError     String?
+
+  @@index([processed, timestamp])
+  @@index([aggregateId])
+  @@index([eventType])
+  @@map("outbox_events")
+}
