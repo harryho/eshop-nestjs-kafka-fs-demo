@@ -89,7 +89,7 @@ export class OrderService {
         data: {
           orderId: order.id,
           eventType: event.eventType,
-          eventData: event,
+          eventData: JSON.parse(JSON.stringify(event)),
           correlationId: event.correlationId,
         },
       });
@@ -100,7 +100,7 @@ export class OrderService {
           aggregateId: order.id,
           aggregateType: 'Order',
           eventType: event.eventType,
-          eventData: event,
+          eventData: JSON.parse(JSON.stringify(event)),
           correlationId: event.correlationId,
           causationId: event.causationId,
         },
@@ -211,6 +211,13 @@ export class OrderService {
             currency: 'USD',
           },
           items: orderItems,
+          shippingAddress: {
+            street: 'N/A',
+            city: 'N/A',
+            state: 'N/A',
+            zipCode: 'N/A',
+            country: 'N/A',
+          },
         },
         previousStatus,
         reason,
@@ -221,7 +228,7 @@ export class OrderService {
         data: {
           orderId: dbOrder.id,
           eventType: event.eventType,
-          eventData: event as any,
+          eventData: JSON.parse(JSON.stringify(event)),
           correlationId: event.correlationId,
         },
       });
@@ -232,7 +239,7 @@ export class OrderService {
           aggregateId: dbOrder.id,
           aggregateType: 'Order',
           eventType: event.eventType,
-          eventData: event as any,
+          eventData: JSON.parse(JSON.stringify(event)),
           correlationId: event.correlationId,
           causationId: event.causationId,
         },

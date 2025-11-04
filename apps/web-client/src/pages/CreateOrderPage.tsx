@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { z } from 'zod';
 import { ShoppingCart, Plus, Trash2, AlertCircle } from 'lucide-react';
-import { catalogService, Product } from '../services/catalog.service';
+import { catalogService } from '../services/catalog.service';
 import { orderService, OrderItem } from '../services/order.service';
 
 // Form validation schema
@@ -56,8 +56,8 @@ export default function CreateOrderPage() {
       return;
     }
 
-    const product = products.find(p => p.id === selectedProduct);
-    if (!product) return;
+    const selectedProd = products.find(p => p.id === selectedProduct);
+    if (!selectedProd) return;
 
     // Check if product already in cart
     const existingIndex = formData.items.findIndex(
@@ -72,10 +72,10 @@ export default function CreateOrderPage() {
     } else {
       // Add new item
       const newItem: OrderItem = {
-        productId: product.id,
-        productName: product.name,
+        productId: selectedProd.id,
+        productName: selectedProd.name,
         quantity,
-        unitPrice: product.price,
+        unitPrice: selectedProd.price,
       };
       setFormData({
         ...formData,
@@ -86,7 +86,8 @@ export default function CreateOrderPage() {
     // Reset selection
     setSelectedProduct('');
     setQuantity(1);
-    setErrors({ ...errors, product: undefined });
+    const { product, ...restErrors } = errors;
+    setErrors(restErrors);
   };
 
   const handleRemoveProduct = (index: number) => {

@@ -6,14 +6,15 @@
  */
 
 import { NodeSDK } from '@opentelemetry/sdk-node';
-// @ts-ignore - Package exists but may have type resolution issues
-import { getNodeAutoInstrumentations } from '@opentelemetry/auto-instrumentations-node';
-// @ts-ignore - Package exists but may have type resolution issues
-import { Resource } from '@opentelemetry/resources';
-// @ts-ignore - Package exists but may have type resolution issues
-import { SemanticResourceAttributes } from '@opentelemetry/semantic-conventions';
-// @ts-ignore - Package exists but may have type resolution issues
-import { JaegerExporter } from '@opentelemetry/exporter-jaeger';
+// Telemetry temporarily disabled due to ESM/CommonJS compatibility
+// @ts-expect-error - Package exists but may have type resolution issues
+// import { getNodeAutoInstrumentations } from '@opentelemetry/auto-instrumentations-node';
+// @ts-expect-error - Package exists but may have type resolution issues
+// import { Resource } from '@opentelemetry/resources';
+// @ts-expect-error - Package exists but may have type resolution issues
+// import { SemanticResourceAttributes } from '@opentelemetry/semantic-conventions';
+// @ts-expect-error - Package exists but may have type resolution issues
+// import { JaegerExporter } from '@opentelemetry/exporter-jaeger';
 import { BatchSpanProcessor } from '@opentelemetry/sdk-trace-base';
 import { trace, context, SpanStatusCode, Span } from '@opentelemetry/api';
 
@@ -36,6 +37,10 @@ export function initTelemetry(config: TelemetryConfig): NodeSDK | null {
   }
 
   try {
+    // Temporarily disable telemetry due to ESM/CommonJS compatibility issues
+    console.warn(`[Telemetry] Telemetry disabled for ${config.serviceName} due to module compatibility`);
+    return null;
+    
     // Configure Jaeger exporter
     const jaegerExporter = new JaegerExporter({
       endpoint: config.jaegerEndpoint || process.env.JAEGER_ENDPOINT || 'http://localhost:14268/api/traces',

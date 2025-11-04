@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsString, IsNumber, IsArray, ValidateNested, IsOptional } from 'class-validator';
+import { IsNotEmpty, IsString, IsNumber, IsArray, ValidateNested, IsOptional, IsEmail } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
@@ -56,6 +56,11 @@ export class CreateOrderDto {
   @IsNotEmpty()
   @IsString()
   customerId: string;
+
+  @ApiProperty({ description: 'Customer email' })
+  @IsNotEmpty()
+  @IsEmail()
+  customerEmail: string;
 
   @ApiProperty({ description: 'Order items', type: [CreateOrderItemDto] })
   @IsArray()
