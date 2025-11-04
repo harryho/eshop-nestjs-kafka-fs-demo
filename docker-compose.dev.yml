@@ -113,3 +113,8 @@ services:
 volumes:
   prometheus-data:
   grafana-data:
+
+networks:
+  kafka-network:
+    driver: bridge
+    external: false
