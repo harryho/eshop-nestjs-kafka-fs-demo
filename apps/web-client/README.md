@@ -1,0 +1,316 @@
+# Web Client
+
+React web client for the Kafka Microservices Demo. Provides a user interface for order management, inventory tracking, analytics visualization, and system administration.
+
+## Features
+
+- **Order Management**: Create orders, track status, view order history
+- **Inventory Dashboard**: Real-time stock levels, product management
+- **Analytics Dashboard**: Revenue charts, order metrics, top products/customers
+- **Admin Panel**: Product catalog management, notifications, system health
+
+## Tech Stack
+
+- **React 18** - UI framework
+- **TypeScript** - Type safety
+- **Vite** - Build tool and dev server
+- **React Router** - Client-side routing
+- **TanStack Query** - Data fetching and caching
+- **Axios** - HTTP client
+- **Zod** - Schema validation
+- **Tailwind CSS** - Styling
+- **Recharts** - Data visualization
+- **Lucide Icons** - Icon library
+
+## Prerequisites
+
+- Node.js 20+
+- Backend services running (see root README.md)
+
+## Getting Started
+
+### 1. Install Dependencies
+
+```bash
+npm install
+```
+
+### 2. Configure Environment
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` to match your backend services:
+
+```env
+VITE_API_BASE_URL=http://localhost:3000
+VITE_CATALOG_SERVICE_URL=http://localhost:3005
+VITE_ANALYTICS_SERVICE_URL=http://localhost:3006
+```
+
+### 3. Start Development Server
+
+```bash
+npm run dev
+```
+
+The app will be available at http://localhost:5173
+
+### 4. Build for Production
+
+```bash
+npm run build
+```
+
+Output will be in `dist/` directory.
+
+### 5. Preview Production Build
+
+```bash
+npm run preview
+```
+
+## Project Structure
+
+```
+src/
+├── components/        # Reusable UI components
+│   └── Layout.tsx    # Main layout with sidebar
+├── pages/            # Page components
+│   ├── HomePage.tsx
+│   ├── CreateOrderPage.tsx
+│   ├── OrderStatusPage.tsx
+│   ├── InventoryDashboardPage.tsx
+│   ├── AnalyticsDashboardPage.tsx
+│   └── AdminPanelPage.tsx
+├── services/         # API service layer
+│   ├── api-client.ts       # Axios client with interceptors
+│   ├── order.service.ts    # Order API
+│   ├── catalog.service.ts  # Catalog API
+│   ├── inventory.service.ts # Inventory API
+│   └── analytics.service.ts # Analytics API
+├── hooks/            # Custom React hooks
+├── utils/            # Utility functions
+├── App.tsx           # Root component with routing
+├── main.tsx          # Entry point
+└── index.css         # Global styles
+```
+
+## Available Pages
+
+### Home Page (`/`)
+- System overview
+- Quick actions
+- Service status
+
+### Create Order (`/orders/create`)
+- Product selection from catalog
+- Quantity and customer information
+- Real-time stock validation
+- Form validation with Zod
+
+### Order Status (`/orders/:orderId`)
+- Order details and timeline
+- Payment status
+- Inventory reservation status
+- Event log
+- Real-time updates (polling every 3 seconds)
+
+### Inventory Dashboard (`/inventory`)
+- Product list with stock levels
+- Warehouse breakdown
+- Stock adjustment form (admin)
+- Low stock alerts
+
+### Analytics Dashboard (`/analytics`)
+- Revenue charts (daily/hourly)
+- Order metrics
+- Payment success rate
+- Top products and customers
+- Date range selector
+
+### Admin Panel (`/admin`)
+- Product management (CRUD)
+- Category management
+- Notification history
+- System health checks
+
+## API Integration
+
+### Service Endpoints
+
+All API calls go through the centralized `apiClient` with:
+- Automatic auth token injection
+- Correlation ID generation
+- Error handling and transformation
+- Request/response interceptors
+
+Example usage:
+
+```typescript
+import { orderService } from '@/services/order.service';
+
+// Create order
+const order = await orderService.createOrder({
+  customerId: 'cust-123',
+  customerEmail: 'user@example.com',
+  items: [{ productId: 'prod-001', quantity: 2 }]
+});
+
+// Get order status
+const order = await orderService.getOrder(orderId);
+```
+
+### Data Fetching
+
+Using TanStack Query for:
+- Automatic caching
+- Background refetching
+- Loading and error states
+- Optimistic updates
+
+Example:
+
+```typescript
+const { data: order, isLoading, error } = useQuery({
+  queryKey: ['order', orderId],
+  queryFn: () => orderService.getOrder(orderId),
+  refetchInterval: 3000, // Poll every 3 seconds
+});
+```
+
+## Environment Variables
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `VITE_API_BASE_URL` | `http://localhost:3000` | Order Service base URL |
+| `VITE_CATALOG_SERVICE_URL` | `http://localhost:3005` | Catalog Service URL |
+| `VITE_ANALYTICS_SERVICE_URL` | `http://localhost:3006` | Analytics Service URL |
+
+## Development
+
+### Code Linting
+
+```bash
+npm run lint
+```
+
+### Type Checking
+
+```bash
+npm run type-check
+```
+
+### Format Code
+
+```bash
+npm run format
+```
+
+## Deployment
+
+### AWS S3 + CloudFront
+
+1. Build production bundle:
+```bash
+npm run build
+```
+
+2. Create S3 bucket with static website hosting:
+```bash
+aws s3 mb s3://kafka-demo-web-client
+aws s3 website s3://kafka-demo-web-client --index-document index.html
+```
+
+3. Upload build files:
+```bash
+aws s3 sync dist/ s3://kafka-demo-web-client
+```
+
+4. Create CloudFront distribution:
+```bash
+aws cloudfront create-distribution \
+  --origin-domain-name kafka-demo-web-client.s3.amazonaws.com \
+  --default-root-object index.html
+```
+
+5. Configure CORS on backend services to allow CloudFront domain.
+
+### Vercel
+
+```bash
+npm install -g vercel
+vercel
+```
+
+### Netlify
+
+```bash
+npm install -g netlify-cli
+netlify deploy
+```
+
+## Troubleshooting
+
+### CORS Issues
+
+If you see CORS errors, ensure backend services have proper CORS configuration:
+
+```typescript
+// NestJS example
+app.enableCors({
+  origin: ['http://localhost:5173', 'https://your-domain.com'],
+  credentials: true,
+});
+```
+
+### API Connection Issues
+
+1. Check backend services are running:
+```bash
+curl http://localhost:3000/health
+curl http://localhost:3005/catalog/health
+curl http://localhost:3006/analytics/health
+```
+
+2. Verify environment variables in `.env`
+
+3. Check browser console for detailed error messages
+
+### Build Issues
+
+1. Clear node_modules and reinstall:
+```bash
+rm -rf node_modules package-lock.json
+npm install
+```
+
+2. Clear Vite cache:
+```bash
+rm -rf node_modules/.vite
+```
+
+## Features Roadmap
+
+- [ ] User authentication (JWT)
+- [ ] WebSocket support for real-time updates
+- [ ] Dark mode toggle
+- [ ] Export analytics data (CSV/PDF)
+- [ ] Advanced filtering and sorting
+- [ ] Bulk operations
+- [ ] Order cancellation
+- [ ] Refund processing
+- [ ] Customer management
+- [ ] Role-based access control
+
+## Contributing
+
+1. Create feature branch
+2. Make changes
+3. Run linter and type check
+4. Submit pull request
+
+## License
+
+MIT
