@@ -1,109 +1,270 @@
-# KafkaMicroservices
+# Kafka Microservices Demo
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+**Event-Driven Microservices Architecture with NestJS, Kafka, and React**
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+[![NestJS](https://img.shields.io/badge/NestJS-11.1.8-E0234E?logo=nestjs)](https://nestjs.com/)
+[![React](https://img.shields.io/badge/React-18.3.1-61DAFB?logo=react)](https://reactjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.5.3-3178C6?logo=typescript)](https://www.typescriptlang.org/)
+[![Kafka](https://img.shields.io/badge/Kafka-Latest-231F20?logo=apache-kafka)](https://kafka.apache.org/)
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/nx-api/js?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+---
 
-## Generate a library
+## 🚀 Quick Start
 
-```sh
-npx nx g @nx/js:lib packages/pkg1 --publishable --importPath=@my-org/pkg1
+### Prerequisites
+
+- Node.js 20+
+- Docker & Docker Compose
+- npm 10+
+
+### Get Running in 5 Minutes
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Start infrastructure (Kafka, PostgreSQL, Redis, etc.)
+docker-compose up -d
+
+# 3. Run database migrations
+cd apps/order-service && npx prisma migrate deploy && cd ../..
+cd apps/inventory-service && npx prisma migrate deploy && cd ../..
+cd apps/catalog-service && npx prisma migrate deploy && cd ../..
+cd apps/analytics-service && npx prisma migrate deploy && cd ../..
+
+# 4. Build shared libraries
+npx nx build @app/common
+
+# 5. Start services (in separate terminals)
+npm run start:order-service      # Port 3001
+npm run start:payment-service    # Port 3004
+npm run start:inventory-service  # Port 3002
+npm run start:outbox-relay-worker
+npm run start:catalog-service    # Port 3005
+npm run start:analytics-service  # Port 3006
+npm run start:notification-service # Port 3007
+
+# 6. Start web client
+cd apps/web-client && npm run dev  # http://localhost:5173
 ```
 
-## Run tasks
+### Create Your First Order
 
-To build the library use:
-
-```sh
-npx nx build pkg1
+```bash
+curl -X POST http://localhost:3001/orders \
+  -H "Content-Type: application/json" \
+  -d '{
+    "customerId": "cust-123",
+    "customerEmail": "test@example.com",
+    "items": [{
+      "productId": "prod-001",
+      "productName": "Test Product",
+      "quantity": 2,
+      "unitPrice": 99.99
+    }]
+  }'
 ```
 
-To run any task with Nx use:
+---
 
-```sh
+## 📚 Documentation
+
+### For Developers
+
+👉 **[Complete Developer Guide](docs/DEVELOPER-GUIDE.md)** - Everything you need to develop, test, and debug
+
+**Quick Links:**
+- [Getting Started](docs/DEVELOPER-GUIDE.md#getting-started) - Initial setup
+- [Service Documentation](docs/DEVELOPER-GUIDE.md#service-documentation) - API endpoints and usage
+- [Testing Guide](docs/DEVELOPER-GUIDE.md#testing) - Running tests
+- [Debugging](docs/DEVELOPER-GUIDE.md#debugging) - Debug tools and techniques
+- [Troubleshooting](docs/DEVELOPER-GUIDE.md#troubleshooting) - Common issues and solutions
+
+### Project Documentation
+
+- 📋 [Project Status & TODO](docs/TODO.md) - Current progress (85% complete)
+- 🏗️ [Architecture Overview](docs/IMPLEMENTATION-SUMMARY.md) - System design
+- 📝 [Requirements](docs/REQ.md) - Event schemas and specifications
+- 🚢 [Week 12 Summary](docs/WEEK-12-DEPLOYMENT-SUMMARY.md) - Latest deployment status
+
+### Service-Specific Docs
+
+- [Web Client](apps/web-client/README.md) - React app guide
+- [Integration Tests](apps/integration-tests/README.md) - Testing suite
+- [Analytics Service](apps/analytics-service/README.md) - Analytics API
+
+---
+
+## 🏛️ Architecture
+
+### Services
+
+| Service | Port | Description |
+|---------|------|-------------|
+| **Order Service** | 3001 | Order management REST API with event sourcing |
+| **Payment Service** | 3004 | Stripe payment processing with idempotency |
+| **Inventory Service** | 3002 | Stock management with optimistic locking |
+| **Outbox Relay Worker** | 3003 | Reliable event publishing to Kafka |
+| **Catalog Service** | 3005 | Product catalog with Redis caching |
+| **Analytics Service** | 3006 | Metrics and business intelligence |
+| **Notification Service** | 3007 | Email notifications via SendGrid |
+| **Web Client** | 5173 | React web application |
+
+### Event Flow
+
+```
+Order Created → OrderStatusChanged (PLACED) → Kafka
+                         ↓
+              Payment Service → PaymentProcessed
+                         ↓
+              Inventory Service → Stock Reserved
+                         ↓
+              Notification Service → Email Sent
+                         ↓
+              Analytics Service → Metrics Updated
+```
+
+### Tech Stack
+
+**Backend:**
+- NestJS 11.1.8 (Framework)
+- KafkaJS (Kafka client)
+- Prisma 6.18.0 (ORM)
+- PostgreSQL (Database)
+- Redis (Caching)
+- TimescaleDB (Analytics)
+
+**Frontend:**
+- React 18.3.1
+- TypeScript 5.5.3
+- Vite 5.4.3
+- TanStack Query 5.56.0
+- Tailwind CSS 3.4.11
+
+**Infrastructure:**
+- Kafka (Event streaming)
+- Docker Compose (Local development)
+- Jaeger (Distributed tracing)
+- Prometheus (Metrics)
+- Grafana (Dashboards)
+
+---
+
+## 🔍 Monitoring & Observability
+
+- **Kafka UI:** http://localhost:8080 - Browse topics and messages
+- **Jaeger:** http://localhost:16686 - Distributed tracing (currently disabled)
+- **Prometheus:** http://localhost:9090 - Metrics collection
+- **Grafana:** http://localhost:3100 - Dashboards
+- **API Docs:** 
+  - Order Service: http://localhost:3001/api
+  - Catalog Service: http://localhost:3005/api
+  - Analytics Service: http://localhost:3006/api
+
+---
+
+## ✅ Project Status
+
+**Current Progress:** 85% (12 of 14 weeks complete)
+
+- ✅ All 7 backend services implemented and operational
+- ✅ React web client with production build ready
+- ✅ Event-driven architecture with transactional outbox pattern
+- ✅ Integration tests passing
+- ✅ Docker Compose local environment
+- ⏳ AWS deployment pending (MSK, ECR, ECS, RDS, S3/CloudFront)
+
+See [docs/TODO.md](docs/TODO.md) for detailed progress tracking.
+
+---
+
+## 🧪 Testing
+
+```bash
+# Run integration tests
+cd apps/integration-tests
+npm test
+
+# Run specific test suite
+npm test -- order-flow.e2e.test.ts
+
+# Run with coverage
+npm test -- --coverage
+```
+
+See [Developer Guide - Testing](docs/DEVELOPER-GUIDE.md#testing) for more details.
+
+---
+
+## 🛠️ Development
+
+### Building
+
+```bash
+# Build all services
+npm run build
+
+# Build specific service
+npx nx build <service-name>
+
+# Build web client for production
+cd apps/web-client && npm run build
+```
+
+### Code Quality
+
+```bash
+# Lint
+npm run lint
+
+# Format
+npm run format
+
+# Type check
+npm run type-check
+```
+
+---
+
+## 📦 Nx Workspace
+
+This project uses [Nx](https://nx.dev) for monorepo management.
+
+```bash
+# Visualize project graph
+npx nx graph
+
+# Run task for specific project
 npx nx <target> <project-name>
+
+# See all available tasks
+npx nx show projects
 ```
 
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
+---
 
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## 🤝 Contributing
 
-## Versioning and releasing
+1. Read the [Developer Guide](docs/DEVELOPER-GUIDE.md)
+2. Check [TODO.md](docs/TODO.md) for open tasks
+3. Follow code style (ESLint + Prettier)
+4. Write tests for new features
+5. Update documentation
 
-To version and release the library use
+---
 
-```
-npx nx release
-```
+## 📄 License
 
-Pass `--dry-run` to see what would happen without actually releasing the library.
+MIT License - See LICENSE file for details
 
-[Learn more about Nx release &raquo;](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+---
 
-## Keep TypeScript project references up to date
+## 📞 Support
 
-Nx automatically updates TypeScript [project references](https://www.typescriptlang.org/docs/handbook/project-references.html) in `tsconfig.json` files to ensure they remain accurate based on your project dependencies (`import` or `require` statements). This sync is automatically done when running tasks such as `build` or `typecheck`, which require updated references to function correctly.
+- Check [Troubleshooting Guide](docs/DEVELOPER-GUIDE.md#troubleshooting)
+- Review [Service Documentation](docs/DEVELOPER-GUIDE.md#service-documentation)
+- See [Known Issues](docs/TODO.md#known-limitations-to-be-addressed)
 
-To manually trigger the process to sync the project graph dependencies information to the TypeScript project references, run the following command:
+---
 
-```sh
-npx nx sync
-```
-
-You can enforce that the TypeScript project references are always in the correct state when running in CI by adding a step to your CI job configuration that runs the following command:
-
-```sh
-npx nx sync:check
-```
-
-[Learn more about nx sync](https://nx.dev/reference/nx-commands#sync)
-
-## Set up CI!
-
-### Step 1
-
-To connect to Nx Cloud, run the following command:
-
-```sh
-npx nx connect
-```
-
-Connecting to Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
-
-- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-### Step 2
-
-Use the following command to configure a CI workflow for your workspace:
-
-```sh
-npx nx g ci-workflow
-```
-
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Install Nx Console
-
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
-
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Useful links
-
-Learn more:
-
-- [Learn more about this workspace setup](https://nx.dev/nx-api/js?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-And join the Nx community:
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+**Built with ❤️ using NestJS, React, and Kafka**

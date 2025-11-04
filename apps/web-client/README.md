@@ -2,6 +2,8 @@
 
 React web client for the Kafka Microservices Demo. Provides a user interface for order management, inventory tracking, analytics visualization, and system administration.
 
+**For complete development documentation, see [../../docs/DEVELOPER-GUIDE.md](../../docs/DEVELOPER-GUIDE.md)**
+
 ## Features
 
 - **Order Management**: Create orders, track status, view order history
@@ -11,91 +13,127 @@ React web client for the Kafka Microservices Demo. Provides a user interface for
 
 ## Tech Stack
 
-- **React 18** - UI framework
-- **TypeScript** - Type safety
-- **Vite** - Build tool and dev server
-- **React Router** - Client-side routing
-- **TanStack Query** - Data fetching and caching
-- **Axios** - HTTP client
-- **Zod** - Schema validation
-- **Tailwind CSS** - Styling
-- **Recharts** - Data visualization
-- **Lucide Icons** - Icon library
+- React 18 + TypeScript 5.5
+- Vite 5.4 (build tool)
+- TanStack Query 5.56 (data fetching)
+- React Router 6.26 (routing)
+- Tailwind CSS 3.4 (styling)
+- Axios 1.7 (HTTP client)
+- Zod 3.23 (validation)
+- Recharts 2.12 (charts)
+- Lucide Icons
 
-## Prerequisites
-
-- Node.js 20+
-- Backend services running (see root README.md)
-
-## Getting Started
-
-### 1. Install Dependencies
+## Quick Start
 
 ```bash
+# 1. Install dependencies
 npm install
-```
 
-### 2. Configure Environment
-
-```bash
+# 2. Configure environment
 cp .env.example .env
+# Edit .env to set VITE_API_BASE_URL, etc.
+
+# 3. Start dev server
+npm run dev  # http://localhost:5173
+
+# 4. Build for production
+npm run build  # Output: dist/
 ```
 
-Edit `.env` to match your backend services:
+## Pages
 
-```env
-VITE_API_BASE_URL=http://localhost:3000
-VITE_CATALOG_SERVICE_URL=http://localhost:3005
-VITE_ANALYTICS_SERVICE_URL=http://localhost:3006
-```
-
-### 3. Start Development Server
-
-```bash
-npm run dev
-```
-
-The app will be available at http://localhost:5173
-
-### 4. Build for Production
-
-```bash
-npm run build
-```
-
-Output will be in `dist/` directory.
-
-### 5. Preview Production Build
-
-```bash
-npm run preview
-```
+- **Home** (`/`) - System overview and quick actions
+- **Create Order** (`/orders/create`) - Order form with product selection
+- **Order Status** (`/orders/:orderId`) - Real-time order tracking with 3s polling
+- **Inventory** (`/inventory`) - Stock levels and management
+- **Analytics** (`/analytics`) - Business metrics and charts
+- **Admin** (`/admin`) - Product/category management
 
 ## Project Structure
 
 ```
 src/
-├── components/        # Reusable UI components
-│   └── Layout.tsx    # Main layout with sidebar
-├── pages/            # Page components
-│   ├── HomePage.tsx
-│   ├── CreateOrderPage.tsx
-│   ├── OrderStatusPage.tsx
-│   ├── InventoryDashboardPage.tsx
-│   ├── AnalyticsDashboardPage.tsx
-│   └── AdminPanelPage.tsx
-├── services/         # API service layer
-│   ├── api-client.ts       # Axios client with interceptors
-│   ├── order.service.ts    # Order API
-│   ├── catalog.service.ts  # Catalog API
-│   ├── inventory.service.ts # Inventory API
-│   └── analytics.service.ts # Analytics API
-├── hooks/            # Custom React hooks
-├── utils/            # Utility functions
-├── App.tsx           # Root component with routing
+├── components/        # Layout and reusable components
+├── pages/            # Page components (6 pages)
+├── services/         # API service layer (4 services)
+├── App.tsx           # Root with routing
 ├── main.tsx          # Entry point
-└── index.css         # Global styles
+└── index.css         # Tailwind styles
 ```
+
+## Configuration
+
+### Environment Variables
+
+```env
+VITE_API_BASE_URL=http://localhost:3001              # Order Service
+VITE_CATALOG_SERVICE_URL=http://localhost:3005       # Catalog Service
+VITE_ANALYTICS_SERVICE_URL=http://localhost:3006     # Analytics Service
+```
+
+### API Client
+
+Centralized Axios client with:
+- Auth token injection
+- Correlation ID generation
+- Error handling
+- 30s timeout
+
+## Production Build
+
+**Build Statistics:**
+- JavaScript: 348KB (105KB gzipped)
+- CSS: 16KB (3.7KB gzipped)
+- Total: 364KB (108.7KB gzipped)
+
+**Build Command:**
+```bash
+npm run build
+```
+
+**Deployment:**
+- Output: `dist/` folder
+- Ready for S3/CloudFront or any static host
+- Includes index.html with asset hashes
+
+## Development
+
+```bash
+npm run dev         # Start dev server (port 5173)
+npm run build       # Production build
+npm run preview     # Preview production build
+npm run lint        # Run ESLint
+npm run type-check  # TypeScript validation
+```
+
+## Troubleshooting
+
+**Services not responding:**
+```bash
+# Check backend services are running
+curl http://localhost:3001/health
+curl http://localhost:3005/health
+curl http://localhost:3006/health
+```
+
+**Build issues:**
+```bash
+# Clear and reinstall
+rm -rf node_modules package-lock.json
+npm install
+
+# Clear Vite cache
+rm -rf node_modules/.vite
+```
+
+For detailed troubleshooting, see [Developer Guide](../../docs/DEVELOPER-GUIDE.md#troubleshooting).
+
+## Additional Documentation
+
+- [Complete Developer Guide](../../docs/DEVELOPER-GUIDE.md)
+- [Service Documentation](../../docs/DEVELOPER-GUIDE.md#service-documentation)
+- [Integration Tests](../integration-tests/README.md)
+- [Project Status](../../docs/TODO.md)
 
 ## Available Pages
 
