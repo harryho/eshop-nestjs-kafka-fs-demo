@@ -1,4 +1,4 @@
-# E-Shop Kafka Microservices Demo (NestJS)
+# E-Shop NestJS Kafka Demo
 
 [![GitHub](https://img.shields.io/badge/GitHub-harryho/eshop--nestjs--kafka--fs--demo-181717?logo=github)](https://github.com/harryho/eshop-nestjs-kafka-fs-demo)
 [![NestJS](https://img.shields.io/badge/NestJS-11.1.8-E0234E?logo=nestjs)](https://nestjs.com/)
