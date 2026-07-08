@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { 
   OrderStatus, 
-  OrderStatusChangedEvent, 
   createBaseEvent,
   OrderItem as CommonOrderItem,
 } from '@app/common';
@@ -63,25 +62,31 @@ export class OrderService {
         },
       });
 
-      // Create OrderStatusChanged event
-      const event: OrderStatusChangedEvent = {
-        ...createBaseEvent('OrderStatusChanged', 'order-service'),
+      // Create OrderStatusChanged event — schema aligns with payment + inventory consumers
+      const baseEvent = createBaseEvent('OrderStatusChanged', 'order-service');
+      const event = {
+        ...baseEvent,
         eventType: 'OrderStatusChanged',
         orderId: order.id,
-        status: OrderStatus.PENDING,
-        customerId: order.customerId,
-        orderDetails: {
-          totalAmount: {
-            amount: Number(order.totalAmount),
-            currency: 'USD',
-          },
-          items: orderItems,
-          shippingAddress: createOrderDto.shippingAddress,
-          billingAddress: createOrderDto.billingAddress,
-          notes: createOrderDto.notes,
+        previousStatus: null,
+        currentStatus: OrderStatus.PENDING,
+        lineItems: createOrderDto.items.map(item => ({
+          productId: item.productId,
+          quantity: item.quantity,
+          unitPrice: item.unitPrice,
+        })),
+        totals: {
+          subtotal: totalAmount,
+          tax: 0,
+          shipping: 0,
+          grandTotal: totalAmount,
         },
-        previousStatus: undefined,
-        reason: 'Order created',
+        customerId: order.customerId,
+        occurredAt: new Date().toISOString(),
+        traceId: '',
+        correlationId: baseEvent.correlationId,
+        version: 1,
+        retry: null,
       };
 
       // Save event to order_events table
@@ -198,29 +203,31 @@ export class OrderService {
         },
       }));
 
-      // Create OrderStatusChanged event
-      const event: OrderStatusChangedEvent = {
-        ...createBaseEvent('OrderStatusChanged', 'order-service'),
+      // Create OrderStatusChanged event — schema aligns with payment + inventory consumers
+      const baseEvent = createBaseEvent('OrderStatusChanged', 'order-service');
+      const event = {
+        ...baseEvent,
         eventType: 'OrderStatusChanged',
         orderId: dbOrder.id,
-        status: newStatus,
-        customerId: dbOrder.customerId,
-        orderDetails: {
-          totalAmount: {
-            amount: Number(dbOrder.totalAmount),
-            currency: 'USD',
-          },
-          items: orderItems,
-          shippingAddress: {
-            street: 'N/A',
-            city: 'N/A',
-            state: 'N/A',
-            zipCode: 'N/A',
-            country: 'N/A',
-          },
+        previousStatus: previousStatus,
+        currentStatus: newStatus,
+        lineItems: dbOrder.items.map(item => ({
+          productId: item.productId,
+          quantity: item.quantity,
+          unitPrice: Number(item.price),
+        })),
+        totals: {
+          subtotal: Number(dbOrder.totalAmount),
+          tax: 0,
+          shipping: 0,
+          grandTotal: Number(dbOrder.totalAmount),
         },
-        previousStatus,
-        reason,
+        customerId: dbOrder.customerId,
+        occurredAt: new Date().toISOString(),
+        traceId: '',
+        correlationId: baseEvent.correlationId,
+        version: 1,
+        retry: null,
       };
 
       // Save event to order_events table

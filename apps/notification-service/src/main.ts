@@ -27,7 +27,7 @@ async function bootstrap() {
     // Start microservice listeners
     await app.startAllMicroservices();
 
-    const port = process.env.PORT || 3003;
+    const port = process.env.PORT || 3007;
     await app.listen(port);
 
     logger.info(`Notification Service listening on port ${port}`);
