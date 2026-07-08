@@ -1,6 +1,6 @@
 # Integration Tests
 
-Comprehensive integration tests for the Kafka Microservices Demo project.
+Comprehensive integration tests for the Eshop Kafka NestJS React Demo project.
 
 **For complete testing documentation, see [../../docs/DEVELOPER-GUIDE.md#testing](../../docs/DEVELOPER-GUIDE.md#testing)**
 

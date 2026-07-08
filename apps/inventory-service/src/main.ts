@@ -37,7 +37,7 @@ async function bootstrap() {
   // Swagger API documentation
   const config = new DocumentBuilder()
     .setTitle('Inventory Service API')
-    .setDescription('Inventory Service for Kafka Microservices Demo')
+    .setDescription('Inventory Service for Eshop Kafka NestJS React Demo')
     .setVersion('1.0')
     .addTag('inventory')
     .build();

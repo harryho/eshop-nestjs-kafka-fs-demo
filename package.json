@@ -1,5 +1,5 @@
 {
-  "name": "@kafka-microservices/source",
+  "name": "eshop-kafka-nestjs-svc",
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {},

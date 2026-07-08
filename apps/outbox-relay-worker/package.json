@@ -1,7 +1,7 @@
 {
   "name": "outbox-relay-worker",
   "version": "0.0.1",
-  "description": "Outbox Relay Worker for Kafka Microservices Demo",
+  "description": "Outbox Relay Worker for Eshop Kafka NestJS React Demo",
   "main": "dist/main.js",
   "scripts": {
     "build": "tsc",

@@ -1,7 +1,7 @@
 {
   "name": "integration-tests",
   "version": "0.0.1",
-  "description": "Integration tests for Kafka Microservices Demo",
+  "description": "Integration tests for Eshop Kafka NestJS React Demo",
   "scripts": {
     "test": "jest",
     "test:watch": "jest --watch",

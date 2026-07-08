@@ -37,7 +37,7 @@ async function bootstrap() {
   // Swagger API documentation
   const config = new DocumentBuilder()
     .setTitle('Payment Service API')
-    .setDescription('Payment Service for Kafka Microservices Demo')
+    .setDescription('Payment Service for Eshop Kafka NestJS React Demo')
     .setVersion('1.0')
     .addTag('payments')
     .build();

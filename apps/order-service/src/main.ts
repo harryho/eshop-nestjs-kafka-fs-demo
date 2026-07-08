@@ -21,7 +21,7 @@ async function bootstrap() {
   // Swagger API documentation
   const config = new DocumentBuilder()
     .setTitle('Order Service API')
-    .setDescription('Order Service for Kafka Microservices Demo')
+    .setDescription('Order Service for Eshop Kafka NestJS React Demo')
     .setVersion('1.0')
     .addTag('orders')
     .build();

@@ -1,5 +1,5 @@
 {
-  "name": "@kafka-microservices/catalog-service",
+  "name": "catalog-service",
   "version": "0.0.1",
   "description": "Catalog Service for product metadata management",
   "author": "Kafka Microservices Team",

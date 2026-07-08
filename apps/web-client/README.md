@@ -1,6 +1,6 @@
 # Web Client
 
-React web client for the Kafka Microservices Demo. Provides a user interface for order management, inventory tracking, analytics visualization, and system administration.
+React web client for the Eshop Kafka NestJS React Demo. Provides a user interface for order management, inventory tracking, analytics visualization, and system administration.
 
 **For complete development documentation, see [../../docs/DEVELOPER-GUIDE.md](../../docs/DEVELOPER-GUIDE.md)**
 

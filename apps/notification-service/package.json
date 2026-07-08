@@ -1,5 +1,5 @@
 {
-  "name": "@kafka-microservices/notification-service",
+  "name": "notification-service",
   "version": "0.0.1",
   "description": "Notification Service for order notifications",
   "author": "Kafka Microservices Team",

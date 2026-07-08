@@ -1,7 +1,7 @@
 {
   "name": "order-service",
   "version": "0.0.1",
-  "description": "Order Service for Kafka Microservices Demo",
+  "description": "Order Service for Eshop Kafka NestJS React Demo",
   "main": "dist/main.js",
   "scripts": {
     "build": "tsc",

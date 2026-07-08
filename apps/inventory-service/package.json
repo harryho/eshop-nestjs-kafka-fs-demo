@@ -1,7 +1,7 @@
 {
   "name": "inventory-service",
   "version": "0.0.1",
-  "description": "Inventory Service for Kafka Microservices Demo",
+  "description": "Inventory Service for Eshop Kafka NestJS React Demo",
   "main": "dist/main.js",
   "scripts": {
     "build": "tsc",

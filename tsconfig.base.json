@@ -19,7 +19,7 @@
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "strictPropertyInitialization": false,
-    "customConditions": ["@kafka-microservices/source"],
+    "customConditions": ["@eshop-kafka-nestjs-svc/source"],
     "paths": {
       "@app/common": ["libs/common/src/index.ts"],
       "@app/kafka": ["libs/kafka/src/index.ts"]

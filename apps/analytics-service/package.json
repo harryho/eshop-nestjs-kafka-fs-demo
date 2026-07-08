@@ -1,5 +1,5 @@
 {
-  "name": "@kafka-microservices/analytics-service",
+  "name": "analytics-service",
   "version": "0.0.1",
   "description": "Analytics Service for event aggregation and reporting",
   "author": "Kafka Microservices Team",
