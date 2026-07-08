@@ -1,10 +1,12 @@
 # E-Shop Kafka Microservices Demo (NestJS)
 
-**Event-Driven Microservices Architecture with NestJS, Kafka, and React**
+[![GitHub](https://img.shields.io/badge/GitHub-harryho/eshop--nestjs--kafka--fs--demo-181717?logo=github)](https://github.com/harryho/eshop-nestjs-kafka-fs-demo)
 [![NestJS](https://img.shields.io/badge/NestJS-11.1.8-E0234E?logo=nestjs)](https://nestjs.com/)
 [![React](https://img.shields.io/badge/React-18.3.1-61DAFB?logo=react)](https://reactjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.5.3-3178C6?logo=typescript)](https://www.typescriptlang.org/)
 [![Kafka](https://img.shields.io/badge/Kafka-Latest-231F20?logo=apache-kafka)](https://kafka.apache.org/)
+
+**Event-driven microservices architecture** built with NestJS, Kafka, and React — demonstrating the transactional outbox pattern, idempotent payment processing, optimistic inventory locking, and distributed tracing.
 
 ## Quick Start
 
@@ -162,6 +164,14 @@ npx nx graph
 npx nx show projects
 ```
 
+## Repository
+
+```text
+  repo:    https://github.com/harryho/eshop-nestjs-kafka-fs-demo
+  clone:   git clone https://github.com/harryho/eshop-nestjs-kafka-fs-demo.git
+  topics:  NestJS · Kafka · Microservices · Event-Driven · TypeScript · React
+```
+
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE) for details.
