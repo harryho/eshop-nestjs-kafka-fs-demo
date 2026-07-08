@@ -65,5 +65,10 @@ _git_commit.py
 cleanup-repo.sh
 reasonix.toml
 
+# Documentation artifacts (to be purged from history)
+docs/
+todo*.md
+TODO*
+
 # Empty workspace placeholder
 packages/.gitkeep
