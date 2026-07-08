@@ -1,59 +1,8 @@
-# See https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+# Ignore everything by default
+/*
 
-# compiled output
-dist
-tmp
-out-tsc
+# Except README.md
+!README.md
 
-# TypeScript compiled files in source directories
-libs/**/*.js
-libs/**/*.js.map
-apps/**/*.js
-apps/**/*.js.map
-!apps/**/jest.config.js
-!apps/**/webpack.config.js
-
-# dependencies
-node_modules
-
-# IDEs and editors
-/.idea
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
-
-# IDE - VSCode
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-
-# misc
-/.sass-cache
-/connect.lock
-/coverage
-/libpeerconnection.log
-npm-debug.log
-yarn-error.log
-testem.log
-/typings
-
-# System Files
-.DS_Store
-Thumbs.db
-
-# Environment variables
-.env
-.env.local
-.env.*.local
-
-# Nx cache and workspace data
-.nx/cache
-.nx/workspace-data
-.cursor/rules/nx-rules.mdc
-.github/instructions/nx.instructions.md
-*.log
+# Track .gitignore itself
+!.gitignore

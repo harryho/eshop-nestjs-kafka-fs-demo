@@ -1,15 +1,12 @@
-# Kafka Microservices Demo
+# E-Shop Kafka Microservices Demo (NestJS)
 
 **Event-Driven Microservices Architecture with NestJS, Kafka, and React**
-
 [![NestJS](https://img.shields.io/badge/NestJS-11.1.8-E0234E?logo=nestjs)](https://nestjs.com/)
 [![React](https://img.shields.io/badge/React-18.3.1-61DAFB?logo=react)](https://reactjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.5.3-3178C6?logo=typescript)](https://www.typescriptlang.org/)
 [![Kafka](https://img.shields.io/badge/Kafka-Latest-231F20?logo=apache-kafka)](https://kafka.apache.org/)
 
----
-
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -65,37 +62,7 @@ curl -X POST http://localhost:3001/orders \
   }'
 ```
 
----
-
-## 📚 Documentation
-
-### For Developers
-
-👉 **[Complete Developer Guide](docs/DEVELOPER-GUIDE.md)** - Everything you need to develop, test, and debug
-
-**Quick Links:**
-- [Getting Started](docs/DEVELOPER-GUIDE.md#getting-started) - Initial setup
-- [Service Documentation](docs/DEVELOPER-GUIDE.md#service-documentation) - API endpoints and usage
-- [Testing Guide](docs/DEVELOPER-GUIDE.md#testing) - Running tests
-- [Debugging](docs/DEVELOPER-GUIDE.md#debugging) - Debug tools and techniques
-- [Troubleshooting](docs/DEVELOPER-GUIDE.md#troubleshooting) - Common issues and solutions
-
-### Project Documentation
-
-- 📋 [Project Status & TODO](docs/TODO.md) - Current progress (85% complete)
-- 🏗️ [Architecture Overview](docs/IMPLEMENTATION-SUMMARY.md) - System design
-- 📝 [Requirements](docs/REQ.md) - Event schemas and specifications
-- 🚢 [Week 12 Summary](docs/WEEK-12-DEPLOYMENT-SUMMARY.md) - Latest deployment status
-
-### Service-Specific Docs
-
-- [Web Client](apps/web-client/README.md) - React app guide
-- [Integration Tests](apps/integration-tests/README.md) - Testing suite
-- [Analytics Service](apps/analytics-service/README.md) - Analytics API
-
----
-
-## 🏛️ Architecture
+## Architecture
 
 ### Services
 
@@ -127,11 +94,11 @@ Order Created → OrderStatusChanged (PLACED) → Kafka
 ### Tech Stack
 
 **Backend:**
-- NestJS 11.1.8 (Framework)
-- KafkaJS (Kafka client)
-- Prisma 6.18.0 (ORM)
-- PostgreSQL (Database)
-- Redis (Caching)
+- NestJS 11.1.8
+- KafkaJS
+- Prisma 6.18.0
+- PostgreSQL
+- Redis
 - TimescaleDB (Analytics)
 
 **Frontend:**
@@ -148,72 +115,31 @@ Order Created → OrderStatusChanged (PLACED) → Kafka
 - Prometheus (Metrics)
 - Grafana (Dashboards)
 
----
+## Monitoring & Observability
 
-## 🔍 Monitoring & Observability
+| Tool | URL | Purpose |
+|------|-----|---------|
+| Kafka UI | http://localhost:8080 | Browse topics and messages |
+| Jaeger | http://localhost:16686 | Distributed tracing |
+| Prometheus | http://localhost:9090 | Metrics collection |
+| Grafana | http://localhost:3100 | Dashboards |
 
-- **Kafka UI:** http://localhost:8080 - Browse topics and messages
-- **Jaeger:** http://localhost:16686 - Distributed tracing (currently disabled)
-- **Prometheus:** http://localhost:9090 - Metrics collection
-- **Grafana:** http://localhost:3100 - Dashboards
-- **API Docs:** 
-  - Order Service: http://localhost:3001/api
-  - Catalog Service: http://localhost:3005/api
-  - Analytics Service: http://localhost:3006/api
-
----
-
-## ✅ Project Status
-
-**Current Progress:** 85% (12 of 14 weeks complete)
-
-- ✅ All 7 backend services implemented and operational
-- ✅ React web client with production build ready
-- ✅ Event-driven architecture with transactional outbox pattern
-- ✅ Integration tests passing
-- ✅ Docker Compose local environment
-- ⏳ AWS deployment pending (MSK, ECR, ECS, RDS, S3/CloudFront)
-
-See [docs/TODO.md](docs/TODO.md) for detailed progress tracking.
-
----
-
-## 🧪 Testing
+## Testing
 
 ```bash
 # Run integration tests
-cd apps/integration-tests
-npm test
-
-# Run specific test suite
-npm test -- order-flow.e2e.test.ts
+cd apps/integration-tests && npm test
 
 # Run with coverage
-npm test -- --coverage
+cd apps/integration-tests && npm test -- --coverage
 ```
 
-See [Developer Guide - Testing](docs/DEVELOPER-GUIDE.md#testing) for more details.
-
----
-
-## 🛠️ Development
-
-### Building
+## Development
 
 ```bash
 # Build all services
 npm run build
 
-# Build specific service
-npx nx build <service-name>
-
-# Build web client for production
-cd apps/web-client && npm run build
-```
-
-### Code Quality
-
-```bash
 # Lint
 npm run lint
 
@@ -224,47 +150,18 @@ npm run format
 npm run type-check
 ```
 
----
+## Nx Workspace
 
-## 📦 Nx Workspace
-
-This project uses [Nx](https://nx.dev) for monorepo management.
+This project uses [Nx](https://nx.dev) for monorepo management:
 
 ```bash
 # Visualize project graph
 npx nx graph
 
-# Run task for specific project
-npx nx <target> <project-name>
-
 # See all available tasks
 npx nx show projects
 ```
 
----
+## License
 
-## 🤝 Contributing
-
-1. Read the [Developer Guide](docs/DEVELOPER-GUIDE.md)
-2. Check [TODO.md](docs/TODO.md) for open tasks
-3. Follow code style (ESLint + Prettier)
-4. Write tests for new features
-5. Update documentation
-
----
-
-## 📄 License
-
-MIT License - See LICENSE file for details
-
----
-
-## 📞 Support
-
-- Check [Troubleshooting Guide](docs/DEVELOPER-GUIDE.md#troubleshooting)
-- Review [Service Documentation](docs/DEVELOPER-GUIDE.md#service-documentation)
-- See [Known Issues](docs/TODO.md#known-limitations-to-be-addressed)
-
----
-
-**Built with ❤️ using NestJS, React, and Kafka**
+MIT
